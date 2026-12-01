@@ -60,7 +60,7 @@ const planets = [
     id: 'twitch',
     label: 'Twitch',
     badge: 'Live Streams',
-    href: 'https://www.twitch.tv/polaris1374_',
+    href: 'https://www.twitch.tv/polarisvt_',
     icon: 'fa-brands fa-twitch',
     size: 45,
     orbitRadius: 0.14,

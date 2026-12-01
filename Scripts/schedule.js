@@ -216,12 +216,12 @@ const scheduleData = [
         platform: "twitch"
     },
     {
-        game: "Grand Theft Auto V Story Mode",
+        game: "Call Of Duty: Modern Warfare 4",
         date: "2026-11-27",
         time: "00:00",
         timezone: "SAST",
         duration: 180,
-        note: "Grand Theft Auto V Story Mode Stream",
+        note: "Call Of Duty: Modern Warfare 4 Stream",
         platform: "twitch"
     },
     {
