@@ -1,0 +1,282 @@
+/* ============================================================
+   cosmos.css — shared design layer for every Polaris page
+   Imported at the top of each page stylesheet. Pure CSS: no HTML
+   or JS changes are needed; every existing class/ID is preserved.
+   ============================================================ */
+
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --bg: #030210;
+  --bg2: #080519;
+  --surface: rgba(20, 12, 46, 0.55);
+  --border: rgba(160, 125, 255, 0.2);
+  --accent: #a78bfa;
+  --accent2: #7c3aed;
+  --accent3: #c4b5fd;
+  --pink: #f0abfc;
+  --cyan: #67e8f9;
+  --live: #fbbf24;
+  --text: #f1edff;
+  --muted: #8a78b5;
+  --glow: 0 0 28px rgba(167, 139, 250, 0.45);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, #1a0b3d 0%, transparent 60%),
+    radial-gradient(ellipse 90% 60% at 50% -10%, #120a2e 0%, transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(167, 139, 250, 0.4); color: #fff; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent2), var(--accent)); border-radius: 8px; }
+
+/* ── AURORA — slow drifting colour blooms behind everything ── */
+html::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 18% 22%, rgba(124, 58, 237, 0.30), transparent 70%),
+    radial-gradient(35% 30% at 82% 30%, rgba(240, 171, 252, 0.16), transparent 70%),
+    radial-gradient(45% 40% at 70% 85%, rgba(103, 232, 249, 0.10), transparent 70%),
+    radial-gradient(50% 45% at 25% 90%, rgba(91, 33, 182, 0.30), transparent 70%);
+  filter: blur(30px) saturate(1.2);
+  animation: auroraDrift 40s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift {
+  0%   { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.08); }
+  100% { transform: translate3d(-2%, 3%, 0) rotate(-4deg) scale(1.03); }
+}
+
+/* ── CSS STAR LAYERS (three depths, independent twinkle) ── */
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 90px, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 90px 160px, rgba(210,195,255,.9), transparent),
+    radial-gradient(1px 1px at 210px 40px, rgba(255,255,255,.7), transparent),
+    radial-gradient(2px 2px at 260px 200px, rgba(240,171,252,.8), transparent),
+    radial-gradient(1px 1px at 60px 240px, rgba(103,232,249,.7), transparent);
+  background-size: 300px 300px;
+  opacity: .55;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { 0% { opacity: .3; } 100% { opacity: .75; } }
+
+canvas#starfield, canvas#bg { z-index: 1 !important; }
+
+/* ── CURSOR ── */
+body { cursor: none; }
+@media (pointer: fine) {
+  a, button { cursor: none; }
+}
+#cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 3px var(--accent), 0 0 32px 8px rgba(124, 58, 237, 0.6);
+  mix-blend-mode: screen;
+}
+#cursorRing {
+  position: fixed;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .25s var(--ease), height .25s var(--ease), border-color .25s ease, left .08s ease, top .08s ease;
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.25), inset 0 0 12px rgba(124, 58, 237, 0.15);
+}
+#cursorRing::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(167, 139, 250, 0.45);
+  animation: spin 9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── HUD CORNERS ── */
+.corner, .corner-deco {
+  position: fixed;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  pointer-events: none;
+  z-index: 40;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+}
+.corner::after, .corner-deco::after {
+  content: '';
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cyan);
+  animation: statusBlink 2.4s ease-in-out infinite;
+}
+.corner.tl, .corner-deco.tl { top: 16px; left: 16px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+.corner.tr, .corner-deco.tr { top: 16px; right: 16px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+.corner.bl, .corner-deco.bl { bottom: 16px; left: 16px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+.corner.br, .corner-deco.br { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+.tl::after { top: -3px; left: -3px; } .tr::after { top: -3px; right: -3px; }
+.bl::after { bottom: -3px; left: -3px; } .br::after { bottom: -3px; right: -3px; }
+@keyframes statusBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+
+.noise { display: none; }
+.glow-orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+.glow-orb.o1 { width: 520px; height: 520px; top: -160px; left: -160px; background: radial-gradient(circle, rgba(124,58,237,.35), transparent 70%); animation: orbFloat1 14s ease-in-out infinite; }
+.glow-orb.o2 { width: 440px; height: 440px; bottom: 60px; right: -120px; background: radial-gradient(circle, rgba(240,171,252,.22), transparent 70%); animation: orbFloat2 17s ease-in-out infinite; }
+@keyframes orbFloat1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(70px, 90px); } }
+@keyframes orbFloat2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-60px,-70px); } }
+
+/* ── SHARED GLASS PANEL — holo glass w/ rotating conic border ── */
+.about-card, .spec-card, .hint-card, .obs-panel {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 40%, rgba(124,58,237,0.06)),
+    var(--surface);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  isolation: isolate;
+}
+.about-card::before, .spec-card::before, .hint-card::before, .obs-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: auto;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), rgba(167,139,250,.08), var(--accent) 12%, var(--pink) 22%, rgba(167,139,250,.08) 40%, rgba(167,139,250,.08) 60%, var(--cyan) 78%, rgba(167,139,250,.08));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .8;
+  pointer-events: none;
+  z-index: 2;
+  animation: borderSpin 8s linear infinite;
+}
+@keyframes borderSpin { to { --angle: 360deg; } }
+
+.about-card::after, .spec-card::after, .hint-card::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.09), transparent);
+  transform: skewX(-18deg);
+  transition: left .9s var(--ease);
+  pointer-events: none;
+  z-index: 3;
+}
+.about-card:hover::after, .spec-card:hover::after, .hint-card:hover::after { left: 130%; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, var(--accent3), var(--pink), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-label::before {
+  content: '';
+  width: 8px; height: 8px;
+  transform: rotate(45deg);
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  -webkit-text-fill-color: initial;
+}
+.section-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(167,139,250,.5), transparent);
+}
+
+/* ── ANIMATED GRADIENT TEXT ── */
+.shimmer-text {
+  background: linear-gradient(110deg, #fff 20%, var(--accent3) 35%, var(--pink) 50%, var(--cyan) 65%, #fff 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: -250% 0; } }
+
+/* ── LINK / BACK BUTTON ── */
+.back-pill, .specs-back a, .about-back a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent3);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.08);
+  backdrop-filter: blur(8px);
+  transition: all .3s var(--ease);
+}
+.specs-back a::before, .about-back a::before { content: '←'; transition: transform .3s var(--ease); }
+.specs-back a:hover, .about-back a:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(124, 58, 237, 0.25);
+  box-shadow: 0 0 28px rgba(124, 58, 237, .5), inset 0 0 14px rgba(167,139,250,.2);
+  transform: translateY(-2px);
+}
+.specs-back a:hover::before, .about-back a:hover::before { transform: translateX(-5px); }
+
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-26px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
