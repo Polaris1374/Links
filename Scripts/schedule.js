@@ -269,6 +269,24 @@ const scheduleData = [
         note: "Warthunder Stream",
         platform: "twitch"
     },
+    {
+        game: "Untangle The Internet",
+        date: "2026-12-18",
+        time: "00:00",
+        timezone: "SAST",
+        duration: 180,
+        note: "Untangle The Internet With VSM",
+        platform: "twitch"
+    },
+    {
+        game: "Warthunder",
+        date: "2026-12-19",
+        time: "00:00",
+        timezone: "SAST",
+        duration: 180,
+        note: "Warthunder Stream",
+        platform: "twitch"
+    },
 ];
 
 (function () {
