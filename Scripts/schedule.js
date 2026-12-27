@@ -287,6 +287,24 @@ const scheduleData = [
         note: "Warthunder Stream",
         platform: "twitch"
     },
+    {
+        game: "ARMORED CORE VI FIRES OF RUBICON",
+        date: "2026-12-26",
+        time: "00:00",
+        timezone: "SAST",
+        duration: 180,
+        note: "ARMORED CORE VI FIRES OF RUBICON Stream",
+        platform: "twitch"
+    },
+    {
+        game: "SPECIAL EVENT!",
+        date: "2027-01-02",
+        time: "00:00",
+        timezone: "SAST",
+        duration: 180,
+        note: "SPECIAL EVENT!",
+        platform: "twitch"
+    },
 ];
 
 (function () {
