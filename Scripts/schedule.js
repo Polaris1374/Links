@@ -297,6 +297,15 @@ const scheduleData = [
         platform: "twitch"
     },
     {
+        game: "No Stream Day",
+        date: "2027-01-01",
+        time: "00:00",
+        timezone: "SAST",
+        duration: 180,
+        note: "No Stream Day",
+        platform: "twitch"
+    },
+    {
         game: "SPECIAL EVENT!",
         date: "2027-01-02",
         time: "00:00",
